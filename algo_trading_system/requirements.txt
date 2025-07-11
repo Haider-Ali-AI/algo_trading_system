@@ -1,0 +1,8 @@
+pandas
+numpy
+duckdb
+psycopg2-binary # For TimescaleDB connection
+sqlalchemy # ORM for database interaction
+pytest
+pytest-cov
+flake8 # For linting

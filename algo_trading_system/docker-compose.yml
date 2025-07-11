@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: algo_trading_app
+    # Mount your source code for easier development
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+    env_file:
+      - .env # For environment variables like broker API keys (local dev)
+    depends_on:
+      - timescaledb
+    # Expose ports if your UI or API needs to be accessed
+    # ports:
+    #   - "8000:8000"
+
+  timescaledb:
+    image: timescale/timescaledb-oss:latest-pg14
+    container_name: algo_timescaledb
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: trading_data
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+
+volumes:
+  timescaledb_data:

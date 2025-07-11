@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.Python/
+venv/
+env/
+.env
+
+# Docker
+.dockerignore
+
+# IDEs
+.idea/
+.vscode/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database files (DuckDB specific, if not in Docker volume)
+*.duckdb
+*.duckdb.wal
+
+# TimescaleDB data (handled by Docker volumes, but good to list)
+# If you ever run it locally without Docker, ensure its data dir is ignored
