@@ -6,3 +6,5 @@ sqlalchemy # ORM for database interaction
 pytest
 pytest-cov
 flake8 # For linting
+requests
+python-dotenv
